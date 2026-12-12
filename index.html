@@ -4,244 +4,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yogesh Sir | Computer Science Resources</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
+    body { font-family: Arial, sans-serif; background: #f8fafc; color: #1e293b; }
+    header { background: #0f172a; color: white; padding: 1rem; position: sticky; top: 0; }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.3rem; font-weight: bold; }
+    .menu-btn { background: none; border: none; color: white; font-size: 1.6rem; }
+    nav ul { display: none; list-style: none; background: #0f172a; padding: 1rem; }
+    nav ul.show { display: block; }
+    nav a { color: white; text-decoration: none; display: block; padding: 0.7rem 0; }
+    .hero { background: #1e40af; color: white; text-align: center; padding: 2.5rem 1rem; }
+    .hero h1 { font-size: 1.7rem; }
+    .container { padding: 1.5rem 1rem; }
+    h2 { font-size: 1.4rem; margin: 1.5rem 0 1rem; color: #0f172a; border-bottom: 3px solid #2563eb; padding-bottom: 0.3rem; }
+    .card { background: white; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .card h3 { color: #2563eb; margin-bottom: 0.4rem; }
+    .btn { display: inline-block; background: #2563eb; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 6px; margin-top: 0.5rem; }
+    .btn-green { background: #10b981; }
+    .highlight { background: #1e40af; color: white; padding: 1.5rem; border-radius: 10px; text-align: center; margin: 1rem 0; }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1rem; margin-top: 2rem; font-size: 0.9rem; }
+    @media (min-width: 700px) {
+      .menu-btn { display: none; }
+      nav ul { display: flex; gap: 1.2rem; background: none; padding: 0; }
+      nav a { padding: 0; }
     }
 
-    /* Header & Navigation */
-    header {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      color: white;
-      padding: 1rem 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .logo { font-size: 1.4rem; font-weight: 700; }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-    .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      padding: 0.4rem 0;
-    }
-    .nav-links a:hover { color: #93c5fd; }
-
-    /* Hamburger */
-    .menu-toggle {
-      display: none;
-      font-size: 1.6rem;
-      background: none;
-      border: none;
-      color: white;
-      cursor: pointer;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #1e40af, #3b82f6);
-      color: white;
-      text-align: center;
-      padding: 4rem 1.5rem;
-    }
-    .hero h1 { font-size: 2.6rem; margin-bottom: 1rem; }
-    .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto; }
-
-    .container { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-    section { margin-bottom: 3.5rem; }
-    h2 {
-      font-size: 1.9rem;
-      margin-bottom: 1.5rem;
-      color: #0f172a;
-      border-left: 5px solid #2563eb;
-      padding-left: 1rem;
-    }
-
-    .cards, .playlist-grid, .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-    .card, .playlist-item, .form-item {
-      background: white;
-      border-radius: 12px;
-      padding: 1.4rem;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    }
-    .card h3, .playlist-item h3, .form-item h3 {
-      margin-bottom: 0.6rem;
-      color: #2563eb;
-    }
-    .playlist-item i, .form-item i {
-      font-size: 1.8rem;
-      color: #ef4444;
-      margin-bottom: 0.5rem;
-    }
-
-    .btn {
-      display: inline-block;
-      background: #2563eb;
-      color: white;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 500;
-      margin-top: 0.5rem;
-    }
-    .btn:hover { background: #1d4ed8; }
-    .btn-accent { background: #10b981; }
-    .btn-accent:hover { background: #059669; }
-
-    .qb-card {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: white;
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      border-radius: 16px;
-    }
-    .qb-card h2 { color: white; border: none; padding: 0; }
-    .qb-card .btn { background: white; color: #2563eb; }
-
-    footer {
-      background: #0f172a;
-      color: #94a3b8;
-      text-align: center;
-      padding: 1.5rem;
-    }
-
-    /* Mobile Styles */
-    @media (max-width: 768px) {
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #0f172a;
-        padding: 1rem 0;
-        gap: 0;
-      }
-      .nav-links.active { display: flex; }
-      .nav-links a {
-        padding: 0.8rem 1.5rem;
-        display: block;
-      }
-      .hero h1 { font-size: 2rem; }
-      .hero { padding: 3rem 1rem; }
-      .container { padding: 2rem 1rem; }
-      h2 { font-size: 1.6rem; }
-    }
   </style>
 </head>
 <body>
 
-  <header>
-    <nav>
-      <div class="logo">Yogesh Sir</div>
-      <button class="menu-toggle" onclick="toggleMenu()">
-        <i class="fas fa-bars"></i>
-      </button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#python" onclick="toggleMenu()">Python Notes</a></li>
-        <li><a href="#web" onclick="toggleMenu()">Web Notes</a></li>
-        <li><a href="#questionbank" onclick="toggleMenu()">Question Bank</a></li>
-        <li><a href="#youtube" onclick="toggleMenu()">YouTube</a></li>
-        <li><a href="#assessment" onclick="toggleMenu()">Self Assessment</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <h1>Computer Science Learning Resources</h1>
-    <p>Python Notes • Web Design & Development • Question Bank • Tutorials & Practice</p>
+<header>
+  <div class="nav">
+    <div class="logo">Yogesh Sir</div>
+    <button class="menu-btn" onclick="document.querySelector('nav ul').classList.toggle('show')">☰</button>
   </div>
+  <nav>
+    <ul>
+      <li><a href="#python">Python Notes</a></li>
+      <li><a href="#web">Web Notes</a></li>
+      <li><a href="#questionbank">Question Bank</a></li>
+      <li><a href="#youtube">YouTube</a></li>
+      <li><a href="#assessment">Assessment</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <div class="container">
+<div class="hero">
+  <h1>Computer Science Resources</h1>
+  <p>Python • Web Design • Question Bank</p>
+</div>
 
-    <section id="python">
-      <h2>Python Notes</h2>
-      <div class="cards">
-        <div class="card"><h3>1. Python Basics</h3><p>Fundamentals of Python.</p><a href="YogeshSir/study material
-/Chap-1-Python Basics.pdf" class="btn">Download PDF</a></div>
-        <div class="card"><h3>2. Writing Python Scripts</h3><p>How to write and run scripts.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>3. Conditional Statements</h3><p>if, else, elif decisions.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>4. Loops</h3><p>for and while loops.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>5. Lists</h3><p>Working with lists.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>6. Tuples</h3><p>Understanding tuples.</p><a href="#" class="btn">Download PDF</a></div>
-      </div>
-    </section>
+<div class="container">
 
-    <section id="web">
-      <h2>Web Design and Development Notes</h2>
-      <div class="cards">
-        <div class="card"><h3>1. HTML</h3><p>HyperText Markup Language.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>2. JavaScript</h3><p>JavaScript and DOM.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>3. Multimedia</h3><p>Images, audio and video.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>4. Multimedia Authoring using Flash</h3><p>Flash authoring.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>5. Databases and SQL</h3><p>Database concepts and SQL.</p><a href="#" class="btn">Download PDF</a></div>
-        <div class="card"><h3>6. PHP</h3><p>Server-side scripting.</p><a href="#" class="btn">Download PDF</a></div>
-      </div>
-    </section>
+  <section id="python">
+    <h2>Python Notes</h2>
+    <div class="card"><h3>1. Python Basics</h3><p>Fundamentals of Python.</p><a href="https://drive.google.com/uc?export=download&id=1xB-fNLU2czQ4bxaSMXylaK7cYXkaloH2" class="btn">Download PDF</a></div>
+    <div class="card"><h3>2. Writing Python Scripts</h3><p>How to write and run scripts.</p><a href="https://drive.google.com/uc?export=download&id=1rRcBMJyKjNZ1InoMUm9TCBYponO1-ozK" class="btn">Download PDF</a></div>
+    <div class="card"><h3>3. Conditional Statements</h3><p>if, else, elif.</p><a href="https://drive.google.com/uc?export=download&id=19EO-i43_0UF7wWp3sOWnYFyAeI_iW-1L" class="btn">Download PDF</a></div>
+    <div class="card"><h3>4. Loops</h3><p>for and while loops.</p><a href="https://drive.google.com/uc?export=download&id=1o6NmpPMdC7PRVhUl-w5R4HxJQ-RyGfkt" class="btn">Download PDF</a></div>
+    <div class="card"><h3>5. Lists</h3><p>Working with lists.</p><a href="https://drive.google.com/uc?export=download&id=1RIc4H7LKrhCv5npOzMFOGJohiibf0Duf" class="btn">Download PDF</a></div>
+    <div class="card"><h3>6. Tuples</h3><p>Understanding tuples.</p><a href="https://drive.google.com/uc?export=download&id=1xxNgAYnz2AUqWgiqS-6QYtm2-shRdojJ" class="btn">Download PDF</a></div>
+  </section>
 
-    <section id="questionbank">
-      <div class="qb-card">
-        <h2>Computer Science Question Bank</h2>
-        <p style="margin: 1rem 0;">Comprehensive collection of questions for practice and exam preparation.</p>
-        <a href="#" class="btn">Get Question Bank (PDF)</a>
-      </div>
-    </section>
+  <section id="youtube">
+    <h2>YouTube Playlists</h2>
+    <div class="card"><h3>Python Tutorials</h3><p>Complete tutorial series.</p><a href="https://www.youtube.com/playlist?list=PLq0W-Qv3N9B0ps6o9hu7lv8UsX3QbdHfZ" class="btn">Watch Playlist</a></div>
+    <div class="card"><h3>Python Quiz</h3><p>Practice quizzes.</p><a href="https://www.youtube.com/playlist?list=PLq0W-Qv3N9B2gITX96AEQEvfQ8haYDIFx" class="btn">Watch Playlist</a></div>
+    <div class="card"><h3>Computer Networks</h3><p>Network lectures.</p><a href="https://www.youtube.com/playlist?list=PLdZ1UmyzlXgc" class="btn">Watch Playlist</a></div>
+  </section>
 
-    <section id="youtube">
-      <h2>YouTube Playlists</h2>
-      <div class="playlist-grid">
-        <div class="playlist-item"><i class="fab fa-youtube"></i><h3>Python Tutorials</h3><p>Complete Python tutorial series.</p><a href="#" class="btn">Watch Playlist</a></div>
-        <div class="playlist-item"><i class="fab fa-youtube"></i><h3>Python Quiz</h3><p>Practice questions and quizzes.</p><a href="#" class="btn">Watch Playlist</a></div>
-        <div class="playlist-item"><i class="fab fa-youtube"></i><h3>Computer Networks</h3><p>Computer Networks lectures.</p><a href="https://www.youtube.com/playlist?list=PLdZ1UmyzlXgc" class="btn">Watch Playlist</a></div>
-      </div>
-    </section>
+  <section id="assessment">
+    <h2>Python Self Assessment</h2>
+    <div class="card"><h3>Self Assessment 1</h3><p>Basics practice.</p><a href="#" class="btn btn-green">Take Assessment</a></div>
+    <div class="card"><h3>Self Assessment 2</h3><p>Advanced revision.</p><a href="#" class="btn btn-green">Take Assessment</a></div>
+  </section>
 
-    <section id="assessment">
-      <h2>Python Self Assessment</h2>
-      <div class="form-grid">
-        <div class="form-item"><i class="fas fa-clipboard-check"></i><h3>Self Assessment Form 1</h3><p>Test your understanding of Python basics.</p><a href="#" class="btn btn-accent">Take Assessment</a></div>
-        <div class="form-item"><i class="fas fa-clipboard-check"></i><h3>Self Assessment Form 2</h3><p>Advanced practice and revision.</p><a href="#" class="btn btn-accent">Take Assessment</a></div>
-      </div>
-    </section>
+  <section id="questionbank">
+    <div class="highlight">
+      <h2>Computer Science Question Bank</h2>
+      <p>Comprehensive questions for practice.</p>
+      <a href="#" class="btn">Download Question Bank</a>
+    </div>
+  </section>
 
-  </div>
 
-  <footer>
-    <p>© 2026 Yogesh Sir • Computer Science Resources</p>
-    <p style="margin-top: 0.4rem;">www.yogeshsir.com</p>
-  </footer>
+  <section id="web">
+    <h2>Web Design and Development Notes</h2>
+    <div class="card"><h3>1. HTML</h3><p>Markup language basics.</p><a href="#" class="btn">Download PDF</a></div>
+    <div class="card"><h3>2. JavaScript</h3><p>JavaScript and DOM.</p><a href="#" class="btn">Download PDF</a></div>
+    <div class="card"><h3>3. Multimedia</h3><p>Images, audio and video.</p><a href="#" class="btn">Download PDF</a></div>
+    <div class="card"><h3>4. Multimedia Authoring using Flash</h3><p>Flash authoring.</p><a href="#" class="btn">Download PDF</a></div>
+    <div class="card"><h3>5. Databases and SQL</h3><p>Database concepts and SQL.</p><a href="#" class="btn">Download PDF</a></div>
+    <div class="card"><h3>6. PHP</h3><p>Server-side scripting.</p><a href="#" class="btn">Download PDF</a></div>
+  </section>
 
-  <script>
-    function toggleMenu() {
-      document.getElementById('navLinks').classList.toggle('active');
-    }
-  </script>
+</div>
+
+<footer>
+  © 2026 Yogesh Sir • www.yogeshsir.com
+</footer>
 
 </body>
 </html>
