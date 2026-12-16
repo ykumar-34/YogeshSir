@@ -19,7 +19,7 @@ document.getElementById('buyBookButton').addEventListener('click', async functio
 
   try {
     // Replace with your actual Cloudflare Worker URL
-    const response = await fetch("https://your-worker-name.your-subdomain.workers.dev", {
+    const response = await fetch("https://r-ffa3azorpay-order.yk-elearner.workers.dev/", {
       method: "POST",
       headers: { "Content-Type": "application/json" }
     });
